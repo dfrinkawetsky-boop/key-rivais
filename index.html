@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key System - Rivais</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #252525;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid #00ff88;
+            max-width: 400px;
+        }
+        h1 { color: #00ff88; margin-bottom: 20px; }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #333;
+            color: white;
+            font-size: 16px;
+        }
+        button {
+            background-color: #00ff88;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover { background-color: #00cc6e; }
+        #resultado {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            border: 1px dashed #00ff88;
+        }
+        .key { color: #00ff88; font-size: 20px; font-weight: bold; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainBox">
+    <h1>🔑 Key System</h1>
+    <p>Insira seu User ID do Roblox abaixo:</p>
+    <input type="number" id="userId" placeholder="Ex: 297447019">
+    <button onclick="gerarKey()">GERAR CHAVE</button>
+
+    <div id="resultado">
+        <p>Sua chave de 12 horas é:</p>
+        <div class="key" id="keyTexto"></div>
+        <p style="font-size: 12px; color: #888;">Copie e cole no seu script.</p>
+    </div>
+</div>
+
+<script>
+    function gerarKey() {
+        // 1. VERIFICAÇÃO DO TOKEN DO WORK.INK
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+
+        // Se o token não existir, ele bloqueia e avisa
+        if (!token) {
+            alert("ERRO: Você deve passar pelo link do Work.ink para gerar a key!");
+            window.location.href = "https://work.ink/2fMx/key-script-rivais";
+            return;
+        }
+
+        const idInput = document.getElementById("userId").value;
+        if (!idInput) {
+            alert("Por favor, insira seu User ID!");
+            return;
+        }
+
+        // 2. LÓGICA DA KEY (IGUAL AO SEU ROBLOX)
+        const segredo = 7741; 
+        const tempo12h = Math.floor(Date.now() / 1000 / 43200);
+        const calculo = (parseInt(idInput) + tempo12h) * segredo;
+        const keyFinal = "SK-" + calculo;
+
+        // 3. EXIBIÇÃO
+        document.getElementById("keyTexto").innerText = keyFinal;
+        document.getElementById("resultado").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
